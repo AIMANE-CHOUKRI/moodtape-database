@@ -81,3 +81,21 @@ SELECT SUM(duree / 60) AS duree_totale_minutes FROM morceaux;
 -- En tant que créateur·rice, je veux savoir combien de morceaux contient la playlist n°1.
 SELECT COUNT(*) FROM morceaux WHERE playlist_id = 24; -- La première playlist a l'id = 24
 
+-- ----------------------------------------------------------------------------------------
+
+-- **Niveau 5 — Regrouper :**
+
+-- En tant que membre de l'équipe, je veux connaître le nombre de morceaux par genre.
+SELECT genre, COUNT(*) AS nombre_morceaux FROM morceaux GROUP BY genre;
+
+-- En tant que membre de l'équipe, je veux connaître les écoutes par artiste, du plus au moins écouté.
+SELECT artiste,nombre_ecoutes FROM morceaux GROUP BY artiste,nombre_ecoutes ORDER BY nombre_ecoutes DESC;
+
+-- En tant que membre de l'équipe, je veux voir les genres qui ont au moins 3 morceaux.
+SELECT genre, COUNT(genre) FROM morceaux GROUP BY genre HAVING COUNT(genre) >= 3;
+
+-- En tant que membre de l'équipe, je veux connaître le nombre de morceaux de chaque playlist.
+SELECT playlist_id, COUNT(*) AS nb_morceaux FROM morceaux GROUP BY playlist_id;
+
+-- En tant que membre de l'équipe, je veux voir les playlists d'au moins 5 morceaux.
+SELECT playlist_id, COUNT(playlist_id) AS nombre_morceaux FROM morceaux GROUP BY playlist_id HAVING COUNT(playlist_id) >= 5;
