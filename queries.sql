@@ -40,3 +40,22 @@ SELECT * FROM morceaux WHERE genre = "Raï" OR genre = "Gnaoua" OR genre = "Cha�
 -- En tant que créateur·rice, je veux voir les playlists privées au mood study.
 SELECT * FROM playlists WHERE vision = "privée" AND mood = "study";
 
+-- ----------------------------------------------------------------------------------------
+
+-- **Niveau 3 — Trier et limiter**
+
+-- En tant qu'utilisateur·rice, je veux voir les morceaux du plus récent au plus ancien.
+SELECT * FROM morceaux ORDER BY annee_sortie DESC;
+
+-- En tant qu'utilisateur·rice, je veux voir le Top 5 des morceaux les plus écoutés.
+SELECT * FROM morceaux ORDER BY nombre_ecoutes DESC LIMIT 5;
+
+-- En tant qu'utilisateur·rice, je veux voir les 3 morceaux les plus courts.
+SELECT * FROM morceaux ORDER BY duree ASC LIMIT 3;
+
+-- En tant qu'utilisateur·rice, je veux voir les morceaux triés par genre, puis par titre.
+SELECT * FROM morceaux ORDER BY genre, titre;
+
+-- En tant que membre de l'équipe, je veux voir les 10 derniers morceaux ajoutés.
+SELECT * FROM morceaux ORDER BY date_ajout DESC;
+
