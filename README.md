@@ -49,7 +49,7 @@ CREATE TABLE morceaux (
 - Affichage du table morceaux
 DESCRIBE morceaux;
 
-![App screenshot](captures/DESCRIBE terminal.png)
+![App screenshot]()
 
 ## Commandes insértion (seed.sql)
 
