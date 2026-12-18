@@ -59,3 +59,25 @@ SELECT * FROM morceaux ORDER BY genre, titre;
 -- En tant que membre de l'équipe, je veux voir les 10 derniers morceaux ajoutés.
 SELECT * FROM morceaux ORDER BY date_ajout DESC;
 
+-- ----------------------------------------------------------------------------------------
+
+-- **Niveau 4 — Calculer**
+
+-- En tant que membre de l'équipe, je veux connaître le nombre total de morceaux.
+SELECT COUNT(*) FROM morceaux;
+
+-- En tant que membre de l'équipe, je veux connaître la durée moyenne, en secondes puis en minutes arrondies.
+SELECT AVG(duree) AS duree_secondes, ROUND(AVG(duree / 60), 1) AS duree_minutes FROM morceaux;
+
+-- En tant que membre de l'équipe, je veux connaître la durée du morceau le plus long et du plus court.
+SELECT MAX(duree) AS morceau_plus_long, MIN(duree) AS morceau_plus_court FROM morceaux;
+
+-- En tant que membre de l'équipe, je veux connaître le total des écoutes de la plateforme.
+SELECT SUM(nombre_ecoutes) FROM morceaux;
+
+-- En tant que membre de l'équipe, je veux connaître la durée totale du catalogue en minutes.
+SELECT SUM(duree / 60) AS duree_totale_minutes FROM morceaux; 
+
+-- En tant que créateur·rice, je veux savoir combien de morceaux contient la playlist n°1.
+SELECT COUNT(*) FROM morceaux WHERE playlist_id = 24; -- La première playlist a l'id = 24
+
